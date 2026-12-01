@@ -1,0 +1,284 @@
+# Italian translations for smartcard_login_enrollment package.
+# Copyright (C) 2026
+# This file is distributed under the same license as the smartcard_login_enrollment package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: smartcard_login_enrollment 0.1.0\n"
+"POT-Creation-Date: 2026-10-16 07:00+0200\n"
+"PO-Revision-Date: 2026-10-16 07:00+0200\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "System PKCS#11 Framework (p11-kit)"
+msgstr "Framework PKCS#11 di sistema (p11-kit)"
+
+msgid "Enabled (System Login, Screensaver, Sudo, and Polkit)"
+msgstr "Attivo (Login di sistema, Screensaver, Sudo e Polkit)"
+
+msgid "Enabled in common-auth-priority (Sudo, Polkit, Screensaver) — not in common-auth"
+msgstr "Attivo in common-auth-priority (Sudo, Polkit, Screensaver) — non presente in common-auth"
+
+msgid "Enabled in common-auth (System Login)"
+msgstr "Attivo in common-auth (Login di sistema)"
+
+msgid "Disabled in PAM (pam_pkcs11.so not configured)"
+msgstr "Non attivo in PAM (pam_pkcs11.so non configurato)"
+
+msgid "Failed to parse X.509 certificate: {0}"
+msgstr "Errore nel parsing del certificato X.509: {0}"
+
+msgid "Smartcard Certificate"
+msgstr "Certificato Smartcard"
+
+msgid "Card: {0}"
+msgstr "Carta: {0}"
+
+msgid "{0} (Card: {1})"
+msgstr "{0} (Carta: {1})"
+
+msgid "Unknown CA"
+msgstr "CA Sconosciuta"
+
+msgid "Authentication (CNS / Login)"
+msgstr "Autenticazione (CNS / Login)"
+
+msgid "Digital Signature"
+msgstr "Firma Digitale"
+
+msgid "PKCS#11 framework module not found: {0}"
+msgstr "Modulo framework PKCS#11 non trovato: {0}"
+
+msgid "Failed to load PKCS#11 framework ({0}): {1}"
+msgstr "Impossibile caricare il framework PKCS#11 ({0}): {1}"
+
+msgid "Failed to initialize PKCS#11 framework: {0}"
+msgstr "Errore nell'inizializzazione del framework PKCS#11: {0}"
+
+msgid "Failed to read PKCS#11 slots: {0}"
+msgstr "Errore nella lettura degli slot PKCS#11: {0}"
+
+msgid "Slot {0}"
+msgstr "Slot {0}"
+
+msgid "Please enter the smartcard PIN."
+msgstr "Inserisci il PIN della smartcard."
+
+msgid "Failed to read smartcard slots: {0}"
+msgstr "Impossibile leggere gli slot con smartcard: {0}"
+
+msgid "No smartcard detected in the reader."
+msgstr "Nessuna smartcard rilevata nel lettore."
+
+msgid "The selected smartcard is no longer present in the reader."
+msgstr "La smartcard selezionata non è più presente nel lettore."
+
+msgid "This smartcard PIN is LOCKED. You must unlock it using the PUK before use."
+msgstr "Il PIN di questa smartcard risulta BLOCCATO. È necessario sbloccarla tramite PUK prima di usarla."
+
+msgid "Failed to open PKCS#11 session on the card: {0}"
+msgstr "Impossibile aprire la sessione PKCS#11 sulla carta: {0}"
+
+msgid "Incorrect PIN! Please check your smartcard PIN before trying again."
+msgstr "PIN errato! Verifica il PIN della smartcard prima di riprovare."
+
+msgid "PIN locked! Too many incorrect attempts."
+msgstr "PIN bloccato! Troppi tentativi errati."
+
+msgid "Invalid PIN length for this smartcard."
+msgstr "Lunghezza del PIN non valida per questa smartcard."
+
+msgid "PIN verification failed: {0}"
+msgstr "Verifica PIN fallita: {0}"
+
+msgid "Enrolled Smartcard ({0})"
+msgstr "Smartcard registrata ({0})"
+
+msgid "Failed to determine executable path: {0}"
+msgstr "Impossibile determinare il percorso dell'eseguibile: {0}"
+
+msgid "Failed to launch pkexec: {0}"
+msgstr "Impossibile avviare pkexec: {0}"
+
+msgid "Authorization cancelled by user."
+msgstr "Autorizzazione annullata dall'utente."
+
+msgid "Privileged operation failed (exit code: {0})"
+msgstr "Operazione privilegiata fallita (codice: {0})"
+
+msgid "Privileged removal failed (exit code: {0})"
+msgstr "Rimozione privilegiata fallita (codice: {0})"
+
+msgid "Invalid username."
+msgstr "Nome utente non valido."
+
+msgid "Missing --user parameter"
+msgstr "Parametro --user mancante"
+
+msgid "Missing --digest parameter"
+msgstr "Parametro --digest mancante"
+
+msgid "Invalid SHA-1 digest format"
+msgstr "Formato digest SHA-1 non valido"
+
+msgid "Failed to write {0}: {1}"
+msgstr "Impossibile scrivere {0}: {1}"
+
+msgid "Failed to save certificate {0}: {1}"
+msgstr "Impossibile salvare il certificato {0}: {1}"
+
+msgid "Failed to update {0}: {1}"
+msgstr "Impossibile aggiornare {0}: {1}"
+
+msgid "Smartcard Login"
+msgstr "Accesso Smartcard"
+
+msgid "Smartcard Authentication"
+msgstr "Autenticazione Smartcard"
+
+msgid "User: {0} • {1}"
+msgstr "Utente: {0} • {1}"
+
+msgid "Rescan readers and smartcards"
+msgstr "Rileva nuovamente lettori e smartcard"
+
+msgid "PAM Configuration Status (pam_pkcs11)"
+msgstr "Stato configurazione PAM (pam_pkcs11)"
+
+msgid "Checking status..."
+msgstr "Verifica in corso..."
+
+msgid "Enrolled smartcards for user \"{0}\""
+msgstr "Smartcard registrate per l'utente «{0}»"
+
+msgid "0 enrolled"
+msgstr "0 registrate"
+
+msgid "Smartcard detected in reader"
+msgstr "Smartcard rilevata nel lettore"
+
+msgid "Scanning readers..."
+msgstr "Ricerca lettori..."
+
+msgid "Smartcard Enrollment"
+msgstr "Registrazione Smartcard"
+
+msgid "Descriptive card name (optional):"
+msgstr "Nome descrittivo della carta (opzionale):"
+
+msgid "e.g. Personal Smartcard, Office ID Card..."
+msgstr "Es. Smartcard Personale, Smartcard Ufficio..."
+
+msgid "Authentication will be requested once via Polkit to save the configuration."
+msgstr "L'autenticazione verrà richiesta una sola volta tramite Polkit per salvare la configurazione."
+
+msgid "Cancel"
+msgstr "Annulla"
+
+msgid "Enroll"
+msgstr "Registra"
+
+msgid "Update Label"
+msgstr "Aggiorna Etichetta"
+
+msgid "Authorizing and saving configuration via Polkit..."
+msgstr "Autorizzazione e salvataggio della configurazione tramite Polkit in corso..."
+
+msgid "Smartcard \"{0}\" enrolled successfully for user {1}!"
+msgstr "Smartcard «{0}» registrata con successo per l'utente {1}!"
+
+msgid "{0}\nMapping file: {1}"
+msgstr "{0}\nFile mappatura: {1}"
+
+msgid "1 enrolled card"
+msgstr "1 carta registrata"
+
+msgid "{0} enrolled cards"
+msgstr "{0} carte registrate"
+
+msgid "No smartcards enrolled for this user.\nInsert a smartcard into the reader below to link it to your account."
+msgstr "Nessuna smartcard registrata per questo utente.\nInserisci una smartcard nel lettore qui sotto per associarla al tuo account."
+
+msgid "Inserted in reader"
+msgstr "Inserita nel lettore"
+
+msgid "Certificate Expired"
+msgstr "Certificato Scaduto"
+
+msgid "Holder: {0}"
+msgstr "Titolare: {0}"
+
+msgid "ID: {0}"
+msgstr "ID: {0}"
+
+msgid "Issuer: {0} • Serial: {1} • Validity: {2} → {3}"
+msgstr "Emittente: {0} • Seriale: {1} • Validità: {2} → {3}"
+
+msgid "SHA-256: {0} • Enrolled on: {1}"
+msgstr "SHA-256: {0} • Registrata il: {1}"
+
+msgid "SHA-256: {0}"
+msgstr "SHA-256: {0}"
+
+msgid "Remove this smartcard from PAM login"
+msgstr "Rimuovi questa smartcard dall'accesso PAM"
+
+msgid "Smartcard ({0}) successfully removed from user {1}."
+msgstr "Smartcard ({0}) rimossa correttamente dall'utente {1}."
+
+msgid "PKCS#11 module error"
+msgstr "Errore modulo PKCS#11"
+
+msgid "PKCS#11 module unavailable"
+msgstr "Modulo PKCS#11 non disponibile"
+
+msgid "No reader connected"
+msgstr "Nessun lettore collegato"
+
+msgid "No smartcard reader detected.\nConnect a USB PC/SC reader to enroll a smartcard."
+msgstr "Nessun lettore di smartcard rilevato.\nCollega un lettore USB PC/SC per registrare una smartcard."
+
+msgid "{0} active reader(s) — Waiting for card"
+msgstr "{0} lettore/i attivo/i — In attesa di una carta"
+
+msgid "Smartcard reader ready.\nInsert a smartcard into the reader to read its certificates and enroll it."
+msgstr "Lettore smartcard pronto.\nInserisci una smartcard nel lettore per leggerne i certificati e registrarla."
+
+msgid "{0} smartcard(s) inserted"
+msgstr "{0} smartcard inserita/e"
+
+msgid "<b>Reader (Slot {0}):</b> {1}   •   <b>Token:</b> {2} — {3} {4} (Serial: {5})"
+msgstr "<b>Lettore (Slot {0}):</b> {1}   •   <b>Token:</b> {2} — {3} {4} (Seriale: {5})"
+
+msgid "⚠ Warning: this smartcard's PIN is LOCKED."
+msgstr "⚠ Attenzione: il PIN di questa smartcard risulta BLOCCATO."
+
+msgid "⚠ Warning: only ONE PIN attempt remaining before the card is locked!"
+msgstr "⚠ Attenzione: è rimasto UN SOLO tentativo PIN prima del blocco della carta!"
+
+msgid "⚠ Warning: low remaining PIN attempts (previous incorrect attempt)."
+msgstr "⚠ Attenzione: tentativi PIN rimanenti ridotti (precedente tentativo errato)."
+
+msgid "No X.509 certificates found on this smartcard."
+msgstr "Nessun certificato X.509 trovato su questa smartcard."
+
+msgid "Already enrolled"
+msgstr "Già registrata"
+
+msgid "PKCS#11 Object: {0} (ID: {1}) • Issuer: {2}\nExpires: {3} • SHA-256: {4}"
+msgstr "Oggetto PKCS#11: {0} (ID: {1}) • Emittente: {2}\nScadenza: {3} • SHA-256: {4}"
+
+msgid "N/A"
+msgstr "N/D"
+
+msgid "Update Label..."
+msgstr "Modifica Etichetta..."
+
+msgid "Enroll Smartcard..."
+msgstr "Registra Smartcard..."
+
+msgid "<b>Holder:</b> {0}\n<b>Certificate Type:</b> {1}\n<b>Reader:</b> {2} ({3})\n<span font_family='monospace' size='small'>SHA-256: {4}</span>"
+msgstr "<b>Titolare:</b> {0}\n<b>Tipo Certificato:</b> {1}\n<b>Lettore:</b> {2} ({3})\n<span font_family='monospace' size='small'>SHA-256: {4}</span>"

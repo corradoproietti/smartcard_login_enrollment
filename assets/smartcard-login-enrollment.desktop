@@ -1,0 +1,15 @@
+[Desktop Entry]
+Name=Smartcard Authentication
+Name[it]=Autenticazione Smartcard
+Comment=Configure smartcards for PAM user login
+Comment[it]=Configura le smartcard per l'accesso utente tramite PAM
+Exec=smartcard_login_enrollment
+Icon=smartcard-login-enrollment
+Terminal=false
+Type=Application
+Encoding=UTF-8
+Categories=System;Settings;Security;
+Keywords=smartcard;pkcs11;pam;authentication;security;login;cns;cmd;
+Keywords[it]=smartcard;pkcs11;pam;autenticazione;sicurezza;login;cns;cmd;carta;
+StartupNotify=true
+StartupWMClass=org.linuxmint.smartcard_login_enrollment

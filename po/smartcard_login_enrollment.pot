@@ -1,0 +1,282 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the smartcard_login_enrollment package.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: smartcard_login_enrollment 0.1.0\n"
+"POT-Creation-Date: 2026-10-16 07:00+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "System PKCS#11 Framework (p11-kit)"
+msgstr ""
+
+msgid "Enabled (System Login, Screensaver, Sudo, and Polkit)"
+msgstr ""
+
+msgid "Enabled in common-auth-priority (Sudo, Polkit, Screensaver) — not in common-auth"
+msgstr ""
+
+msgid "Enabled in common-auth (System Login)"
+msgstr ""
+
+msgid "Disabled in PAM (pam_pkcs11.so not configured)"
+msgstr ""
+
+msgid "Failed to parse X.509 certificate: {0}"
+msgstr ""
+
+msgid "Smartcard Certificate"
+msgstr ""
+
+msgid "Card: {0}"
+msgstr ""
+
+msgid "{0} (Card: {1})"
+msgstr ""
+
+msgid "Unknown CA"
+msgstr ""
+
+msgid "Authentication (CNS / Login)"
+msgstr ""
+
+msgid "Digital Signature"
+msgstr ""
+
+msgid "PKCS#11 framework module not found: {0}"
+msgstr ""
+
+msgid "Failed to load PKCS#11 framework ({0}): {1}"
+msgstr ""
+
+msgid "Failed to initialize PKCS#11 framework: {0}"
+msgstr ""
+
+msgid "Failed to read PKCS#11 slots: {0}"
+msgstr ""
+
+msgid "Slot {0}"
+msgstr ""
+
+msgid "Please enter the smartcard PIN."
+msgstr ""
+
+msgid "Failed to read smartcard slots: {0}"
+msgstr ""
+
+msgid "No smartcard detected in the reader."
+msgstr ""
+
+msgid "The selected smartcard is no longer present in the reader."
+msgstr ""
+
+msgid "This smartcard PIN is LOCKED. You must unlock it using the PUK before use."
+msgstr ""
+
+msgid "Failed to open PKCS#11 session on the card: {0}"
+msgstr ""
+
+msgid "Incorrect PIN! Please check your smartcard PIN before trying again."
+msgstr ""
+
+msgid "PIN locked! Too many incorrect attempts."
+msgstr ""
+
+msgid "Invalid PIN length for this smartcard."
+msgstr ""
+
+msgid "PIN verification failed: {0}"
+msgstr ""
+
+msgid "Enrolled Smartcard ({0})"
+msgstr ""
+
+msgid "Failed to determine executable path: {0}"
+msgstr ""
+
+msgid "Failed to launch pkexec: {0}"
+msgstr ""
+
+msgid "Authorization cancelled by user."
+msgstr ""
+
+msgid "Privileged operation failed (exit code: {0})"
+msgstr ""
+
+msgid "Privileged removal failed (exit code: {0})"
+msgstr ""
+
+msgid "Invalid username."
+msgstr ""
+
+msgid "Missing --user parameter"
+msgstr ""
+
+msgid "Missing --digest parameter"
+msgstr ""
+
+msgid "Invalid SHA-1 digest format"
+msgstr ""
+
+msgid "Failed to write {0}: {1}"
+msgstr ""
+
+msgid "Failed to save certificate {0}: {1}"
+msgstr ""
+
+msgid "Failed to update {0}: {1}"
+msgstr ""
+
+msgid "Smartcard Login"
+msgstr ""
+
+msgid "Smartcard Authentication"
+msgstr ""
+
+msgid "User: {0} • {1}"
+msgstr ""
+
+msgid "Rescan readers and smartcards"
+msgstr ""
+
+msgid "PAM Configuration Status (pam_pkcs11)"
+msgstr ""
+
+msgid "Checking status..."
+msgstr ""
+
+msgid "Enrolled smartcards for user \"{0}\""
+msgstr ""
+
+msgid "0 enrolled"
+msgstr ""
+
+msgid "Smartcard detected in reader"
+msgstr ""
+
+msgid "Scanning readers..."
+msgstr ""
+
+msgid "Smartcard Enrollment"
+msgstr ""
+
+msgid "Descriptive card name (optional):"
+msgstr ""
+
+msgid "e.g. Personal Smartcard, Office ID Card..."
+msgstr ""
+
+msgid "Authentication will be requested once via Polkit to save the configuration."
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Enroll"
+msgstr ""
+
+msgid "Update Label"
+msgstr ""
+
+msgid "Authorizing and saving configuration via Polkit..."
+msgstr ""
+
+msgid "Smartcard \"{0}\" enrolled successfully for user {1}!"
+msgstr ""
+
+msgid "{0}\nMapping file: {1}"
+msgstr ""
+
+msgid "1 enrolled card"
+msgstr ""
+
+msgid "{0} enrolled cards"
+msgstr ""
+
+msgid "No smartcards enrolled for this user.\nInsert a smartcard into the reader below to link it to your account."
+msgstr ""
+
+msgid "Inserted in reader"
+msgstr ""
+
+msgid "Certificate Expired"
+msgstr ""
+
+msgid "Holder: {0}"
+msgstr ""
+
+msgid "ID: {0}"
+msgstr ""
+
+msgid "Issuer: {0} • Serial: {1} • Validity: {2} → {3}"
+msgstr ""
+
+msgid "SHA-1: {0} • Enrolled on: {1}"
+msgstr ""
+
+msgid "SHA-1: {0}"
+msgstr ""
+
+msgid "Remove this smartcard from PAM login"
+msgstr ""
+
+msgid "Smartcard ({0}) successfully removed from user {1}."
+msgstr ""
+
+msgid "PKCS#11 module error"
+msgstr ""
+
+msgid "PKCS#11 module unavailable"
+msgstr ""
+
+msgid "No reader connected"
+msgstr ""
+
+msgid "No smartcard reader detected.\nConnect a USB PC/SC reader to enroll a smartcard."
+msgstr ""
+
+msgid "{0} active reader(s) — Waiting for card"
+msgstr ""
+
+msgid "Smartcard reader ready.\nInsert a smartcard into the reader to read its certificates and enroll it."
+msgstr ""
+
+msgid "{0} smartcard(s) inserted"
+msgstr ""
+
+msgid "<b>Reader (Slot {0}):</b> {1}   •   <b>Token:</b> {2} — {3} {4} (Serial: {5})"
+msgstr ""
+
+msgid "⚠ Warning: this smartcard's PIN is LOCKED."
+msgstr ""
+
+msgid "⚠ Warning: only ONE PIN attempt remaining before the card is locked!"
+msgstr ""
+
+msgid "⚠ Warning: low remaining PIN attempts (previous incorrect attempt)."
+msgstr ""
+
+msgid "No X.509 certificates found on this smartcard."
+msgstr ""
+
+msgid "Already enrolled"
+msgstr ""
+
+msgid "PKCS#11 Object: {0} (ID: {1}) • Issuer: {2}\nExpires: {3} • SHA-1: {4}"
+msgstr ""
+
+msgid "N/A"
+msgstr ""
+
+msgid "Update Label..."
+msgstr ""
+
+msgid "Enroll Smartcard..."
+msgstr ""
+
+msgid "<b>Holder:</b> {0}\n<b>Certificate Type:</b> {1}\n<b>Reader:</b> {2} ({3})\n<span font_family='monospace' size='small'>SHA-1: {4}</span>"
+msgstr ""
