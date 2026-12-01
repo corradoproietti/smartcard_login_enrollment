@@ -6,7 +6,7 @@ PROJECT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 cd "${PROJECT_DIR}"
 
 PKG_NAME="smartcard-login-enrollment"
-PKG_VERSION="0.1.0"
+PKG_VERSION="0.1.1"
 ARCH="amd64"
 DEB_NAME="${PKG_NAME}_${PKG_VERSION}_${ARCH}.deb"
 BUILD_ROOT="${PROJECT_DIR}/target/deb-staging/${PKG_NAME}_${PKG_VERSION}_${ARCH}"

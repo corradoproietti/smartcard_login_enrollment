@@ -58,7 +58,7 @@ cargo run --release
 The packaging script compiles with `--remap-path-prefix` (stripping local host paths) and `strip --strip-unneeded`:
 ```bash
 ./scripts/build-deb.sh
-sudo dpkg -i smartcard-login-enrollment_0.1.0_amd64.deb
+sudo dpkg -i smartcard-login-enrollment_0.1.1_amd64.deb
 ```
 
 Package contents installed by the `.deb`:

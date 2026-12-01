@@ -1,6 +1,7 @@
 use std::cell::RefCell;
 use std::rc::Rc;
-use std::sync::mpsc::{self, Receiver, Sender};
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::Arc;
 use std::thread;
 use std::time::Duration;
 
@@ -111,6 +112,21 @@ pub enum UiEvent {
     },
 }
 
+type UiEventHandler = Rc<dyn Fn(UiEvent)>;
+
+thread_local! {
+    static UI_EVENT_HANDLER: RefCell<Option<UiEventHandler>> = const { RefCell::new(None) };
+}
+
+fn dispatch_ui_event(ev: UiEvent) {
+    glib::MainContext::default().invoke(move || {
+        let handler = UI_EVENT_HANDLER.with(|cell| cell.borrow().clone());
+        if let Some(h) = handler {
+            h(ev);
+        }
+    });
+}
+
 #[derive(Clone)]
 struct EnrollCandidate {
     token_label: String,
@@ -140,8 +156,6 @@ pub fn build_ui(app: &Application) {
         busy: false,
         scanning: false,
     }));
-
-    let (tx, rx): (Sender<UiEvent>, Receiver<UiEvent>) = mpsc::channel();
 
     // Main Window: resizable without maximum size constraints so it adapts to tiling WMs
     let window = ApplicationWindow::builder()
@@ -392,10 +406,9 @@ pub fn build_ui(app: &Application) {
     // Helper closure to trigger a background scan
     let trigger_scan = {
         let state = state.clone();
-        let tx = tx.clone();
         let scan_spinner = scan_spinner.clone();
         let refresh_btn = refresh_btn.clone();
-        move || {
+        Rc::new(move || {
             let base_cfg = {
                 let mut st = state.borrow_mut();
                 if st.busy || st.scanning {
@@ -407,14 +420,13 @@ pub fn build_ui(app: &Application) {
             scan_spinner.set_visible(true);
             scan_spinner.start();
             refresh_btn.set_sensitive(false);
-            let tx_clone = tx.clone();
             thread::spawn(move || {
                 let config = base_cfg.reload();
                 let pam_status = check_pam_status(&config);
                 let username = config.target_user.clone().unwrap_or_else(current_username);
                 let enrolled = load_enrolled_cards_for_user(&config, &username);
                 let scan = scan_smartcards(&config.module_path);
-                let _ = tx_clone.send(UiEvent::ScanCompleted {
+                dispatch_ui_event(UiEvent::ScanCompleted {
                     config,
                     pam_status,
                     username,
@@ -422,7 +434,7 @@ pub fn build_ui(app: &Application) {
                     scan,
                 });
             });
-        }
+        })
     };
 
     // Connect refresh button
@@ -446,7 +458,6 @@ pub fn build_ui(app: &Application) {
     // Connect confirm enroll button (and Enter key in custom label entry)
     let start_enroll_action = {
         let state = state.clone();
-        let tx = tx.clone();
         let custom_label_entry = custom_label_entry.clone();
         let enroll_status_lbl = enroll_status_lbl.clone();
         let confirm_enroll_btn = confirm_enroll_btn.clone();
@@ -486,7 +497,6 @@ pub fn build_ui(app: &Application) {
             ));
             enroll_status_lbl.set_visible(true);
 
-            let tx_clone = tx.clone();
             thread::spawn(move || {
                 let pem_str = cand.cert.parsed.to_pem();
                 match invoke_pkexec_enroll(
@@ -498,7 +508,7 @@ pub fn build_ui(app: &Application) {
                     Some(&pem_str),
                 ) {
                     Ok(()) => {
-                        let _ = tx_clone.send(UiEvent::EnrollFinished {
+                        dispatch_ui_event(UiEvent::EnrollFinished {
                             result: Ok(trf!(
                                 "Smartcard \"{0}\" enrolled successfully for user {1}!",
                                 cand.cert.parsed.subject_cn,
@@ -507,7 +517,7 @@ pub fn build_ui(app: &Application) {
                         });
                     }
                     Err(e) => {
-                        let _ = tx_clone.send(UiEvent::EnrollFinished { result: Err(e) });
+                        dispatch_ui_event(UiEvent::EnrollFinished { result: Err(e) });
                     }
                 }
             });
@@ -528,12 +538,21 @@ pub fn build_ui(app: &Application) {
     }
 
     // Start background PC/SC reader & card hotplug monitor
-    start_pcsc_hotplug_monitor(tx.clone());
+    let stop_hotplug = Arc::new(AtomicBool::new(false));
+    start_pcsc_hotplug_monitor(stop_hotplug.clone());
 
-    // Poll UI events channel on the GTK main loop
+    let stop_on_close = stop_hotplug.clone();
+    window.connect_close_request(move |_| {
+        stop_on_close.store(true, Ordering::SeqCst);
+        UI_EVENT_HANDLER.with(|cell| {
+            *cell.borrow_mut() = None;
+        });
+        glib::Propagation::Proceed
+    });
+
+    // Event-driven UI dispatcher invoked directly from worker threads via glib::MainContext
     {
         let state = state.clone();
-        let tx = tx.clone();
         let trigger_scan = trigger_scan.clone();
         let scan_spinner = scan_spinner.clone();
         let refresh_btn = refresh_btn.clone();
@@ -553,9 +572,7 @@ pub fn build_ui(app: &Application) {
         let feedback_box = feedback_box.clone();
         let feedback_lbl = feedback_lbl.clone();
 
-        glib::timeout_add_local(Duration::from_millis(100), move || {
-            while let Ok(ev) = rx.try_recv() {
-                match ev {
+        let handler: UiEventHandler = Rc::new(move |ev| match ev {
                     UiEvent::PcscStateChanged => {
                         trigger_scan();
                     }
@@ -744,7 +761,6 @@ pub fn build_ui(app: &Application) {
                                 )));
 
                                 {
-                                    let tx_rm = tx.clone();
                                     let state_rm = state.clone();
                                     let sha1_to_remove = entry.sha1_colon.clone();
                                     let user_to_remove = entry.username.clone();
@@ -762,7 +778,6 @@ pub fn build_ui(app: &Application) {
                                         scan_spinner_rm.set_visible(true);
                                         scan_spinner_rm.start();
 
-                                        let tx_inner = tx_rm.clone();
                                         let sha1 = sha1_to_remove.clone();
                                         let usr = user_to_remove.clone();
                                         thread::spawn(move || {
@@ -775,8 +790,7 @@ pub fn build_ui(app: &Application) {
                                                             usr
                                                         )
                                                     });
-                                            let _ = tx_inner
-                                                .send(UiEvent::RemoveFinished { result: res });
+                                            dispatch_ui_event(UiEvent::RemoveFinished { result: res });
                                         });
                                     });
                                 }
@@ -1109,9 +1123,10 @@ pub fn build_ui(app: &Application) {
                         }
                         trigger_scan();
                     }
-                }
-            }
-            glib::ControlFlow::Continue
+        });
+
+        UI_EVENT_HANDLER.with(|cell| {
+            *cell.borrow_mut() = Some(handler);
         });
     }
 
@@ -1140,7 +1155,7 @@ fn load_css_and_icons() {
 }
 
 /// Passively monitors PC/SC reader & card insertion/removal events in a background thread
-fn start_pcsc_hotplug_monitor(tx: Sender<UiEvent>) {
+fn start_pcsc_hotplug_monitor(stop_flag: Arc<AtomicBool>) {
     thread::spawn(move || {
         use pcsc::{Context, ReaderState, Scope, State};
         use std::ffi::CString;
@@ -1151,7 +1166,7 @@ fn start_pcsc_hotplug_monitor(tx: Sender<UiEvent>) {
 
         let mut last_snapshot: Option<Vec<(String, bool)>> = None;
 
-        loop {
+        while !stop_flag.load(Ordering::SeqCst) {
             let Ok(ctx) = Context::establish(Scope::User) else {
                 thread::sleep(Duration::from_secs(3));
                 continue;
@@ -1160,9 +1175,10 @@ fn start_pcsc_hotplug_monitor(tx: Sender<UiEvent>) {
             let mut readers_buf = vec![0u8; 2048];
             let mut reader_states: Vec<ReaderState> = Vec::new();
 
-            loop {
+            while !stop_flag.load(Ordering::SeqCst) {
                 let names: Vec<CString> = match ctx.list_readers(&mut readers_buf) {
                     Ok(iter) => iter.map(|s| s.to_owned()).collect(),
+                    Err(pcsc::Error::NoReadersAvailable) => Vec::new(),
                     Err(_) => break,
                 };
 
@@ -1172,11 +1188,9 @@ fn start_pcsc_hotplug_monitor(tx: Sender<UiEvent>) {
                     reader_states.push(ReaderState::new(name.clone(), State::UNAWARE));
                 }
 
-                if ctx
-                    .get_status_change(Duration::from_millis(200), &mut reader_states)
-                    .is_err()
-                {
-                    break;
+                match ctx.get_status_change(Duration::from_millis(50), &mut reader_states) {
+                    Ok(()) | Err(pcsc::Error::Timeout) => {}
+                    Err(_) => break,
                 }
 
                 let mut current_snapshot: Vec<(String, bool)> = Vec::new();
@@ -1193,7 +1207,9 @@ fn start_pcsc_hotplug_monitor(tx: Sender<UiEvent>) {
                     if prev != &current_snapshot {
                         last_snapshot = Some(current_snapshot);
                         thread::sleep(Duration::from_millis(700));
-                        let _ = tx.send(UiEvent::PcscStateChanged);
+                        if !stop_flag.load(Ordering::SeqCst) {
+                            dispatch_ui_event(UiEvent::PcscStateChanged);
+                        }
                     }
                 } else {
                     last_snapshot = Some(current_snapshot);
@@ -1208,7 +1224,9 @@ fn start_pcsc_hotplug_monitor(tx: Sender<UiEvent>) {
                 }
             }
 
-            thread::sleep(Duration::from_secs(2));
+            if !stop_flag.load(Ordering::SeqCst) {
+                thread::sleep(Duration::from_secs(2));
+            }
         }
     });
 }
